@@ -1,4 +1,4 @@
-#VRML_SIM R2023b utf8
+#VRML_SIM R2025a utf8
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
@@ -23,7 +23,32 @@ Robot {
   supervisor TRUE
 }
 DEF ARM ScaraT6 {
-  controller "scara_simple"
+  hidden position_0_0 0.4999978605772698
+  hidden translation_16 0.0073449847450644465 -0.028765419664981525 -1.1102230246251565e-16
+  hidden rotation_16 0 0 1 0.4999978605772697
+  hidden position_16_0 -0.7999888432505313
+  hidden linearVelocity_16 -9.815384657634151e-06 9.360715044353131e-07 5.1639794151023716e-08
+  hidden angularVelocity_16 8.663887365982644e-09 -3.097471968692148e-08 3.247220461789025e-05
+  hidden translation_18 -0.0014637445780252703 0.006537864661778722 -2.0816681711721685e-17
+  hidden rotation_18 0 0 -1 0.7999888432505314
+  hidden position_18_0 -0.0003271950594476386
+  hidden linearVelocity_18 -0.00015605928826160098 -3.9995937019991565e-05 1.106953438920888e-07
+  hidden angularVelocity_18 -5.5555838331806733e-08 -2.720045724155572e-08 -0.00013059126942012293
+  hidden rotation_27 0 0 -1 0.0003271950587729459
+  hidden position_27_0 -0.050007565026910575
+  hidden linearVelocity_27 -0.000379834928556283 -0.00012331175712894382 1.6862629792502304e-07
+  hidden angularVelocity_27 2.6372997353932823e-08 9.900736136495975e-09 0.004682117107013974
+  hidden translation_28 0 0 -0.050007565026910575
+  hidden linearVelocity_28 -0.00037951241605361044 -0.00012303795965558936 -3.993455678872172e-06
+  hidden angularVelocity_28 1.5458708874499684e-08 2.2484256294282814e-08 0.00468211766791627
+  # controller "scara_simple"
+  # controllerArgs [
+  #  " -0.2 0.6 -0.08"
+  #  "0.3 0.4 -0.02"
+  #  "0.5 -0.8 -0.05"
+  #]
+  controller "scara_keyboard"
+  supervisor TRUE
   staticBase TRUE
   handSlot [
     DEF TCP Pose {
