@@ -1,5 +1,5 @@
 ''' note: not sure if this is even needed but since the NIRYO 
-    robot came with a keyboard controller, the team thought its 
+    robot came with a keyboard controller, I thought its 
     best to have a controller for SCARA as well. 
     
     How it works: The script from ned_keyboard.py was simply
