@@ -5,8 +5,15 @@
     sensor_values.txt so that the values can be accesed
     pandas.  
 
-    Note: this is using the values recorded by controlling
+    Note 1: this is using the values recorded by controlling
     the SCARA robot using scara_keyboard.py.
+
+    Note 2: since this takes values directly from webots, 
+    by controlling the robot using keyboard, changes were 
+    made to scara.wbt to change the controller from 
+    ControllerArgs to scara_keyboard and making the 
+    supervisor TRUE.
+
     
     How it works: It takes values from the txt file in 
     the format q1,q2,q4,wx,wy,wz and finds the error by 
