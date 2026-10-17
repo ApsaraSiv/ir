@@ -5,13 +5,12 @@
     The datasets are also nested. 
 
     Use of AI: AI was used in figuring out the basic idea
-    of using rng and rng permutation and for using pandas
-    iloc for taking values and splitting the data into 80/20 
+    of using rng and rng permutation and for using numpy
+    slicing for taking values and splitting the data into 80/20 
     splits.
 '''
 
 import numpy as np
-import pandas as pd
 from pathlib import Path
 
 from scara_forward import scara_forward
@@ -30,6 +29,8 @@ DATASET_SIZES = {
 # Making a new directory for the datasets to be stored
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "dataset"
 OUTPUT_DIR.mkdir(parents = True, exist_ok = True)
+
+HEADER = "q1_normal,q2_normal,q4_normal,x,y,z"
 
 rng = np.random.default_rng(42) # seed 42 so dataset can be reporduced
 
@@ -56,8 +57,8 @@ def generate(num_samples):
         # Appending the row to the list.
         rows.append([q1_normal, q2_normal, q4_normal, x, y, z])
 
-    # Creates a two-dimentional, size-mutable data structure with labeled rows and columns
-    return pd.DataFrame(rows, columns = ["q1_normal","q2_normal", "q4_normal", "x", "y", "z" ])
+    # Two-dimensional numpy array, one row per sample
+    return np.array(rows)
 
 # Creating largest dataset, so others can be a subset of the hacker one
 hacker_size = max(DATASET_SIZES.values())
@@ -65,18 +66,17 @@ all_samples = generate(hacker_size)
 
 # Shuffling using permutation and then split once. Keeps data nested.
 order = rng.permutation(hacker_size)
-shuffled = all_samples.iloc[order].reset_index(drop = True) 
+shuffled = all_samples[order]
 
 for name, size in DATASET_SIZES.items():
-    # iloc does integer-location based indexing to select rows and columns by number position instead of label
-    dataset = shuffled.iloc[:size].copy()
+    dataset = shuffled[:size].copy()
 
     split = int(size * 0.8)
-    training = dataset.iloc[:split]
-    validation = dataset.iloc[split:]
+    training = dataset[:split]
+    validation = dataset[split:]
 
-    training.to_csv(OUTPUT_DIR / f"{name}_train.txt", index = False)
-    validation.to_csv(OUTPUT_DIR / f"{name}_validation.txt", index = False)
+    np.savetxt(OUTPUT_DIR / f"{name}_train.csv", training, delimiter = ",", header = HEADER, comments = "", fmt = "%.16g")
+    np.savetxt(OUTPUT_DIR / f"{name}_validation.csv", validation, delimiter = ",", header = HEADER, comments = "", fmt = "%.16g")
 
     print(f"{name}: total={size}, "f"training={len(training)}, "f"validation={len(validation)}")
 

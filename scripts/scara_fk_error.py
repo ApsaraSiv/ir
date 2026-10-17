@@ -3,7 +3,7 @@
     from Task 1B. It takes ControllerArgs and TCP 
     values run from webots and manually added by the user into 
     TCP_values_1A.txt so that the values can be accesed
-    pandas.  
+    using numpy.  
 
     Note: this is using the values typed manually in the
     txt file.
@@ -23,16 +23,15 @@
     in webots.
 '''
 
-import pandas as pd
 import numpy as np
 from scara_forward import scara_forward
 
 filepath = "data_T1/TCP_values_1A.txt"
 
-data = pd.read_csv(filepath, header = None)
+data = np.loadtxt(filepath, delimiter = ",", ndmin = 2)
 
 errors = []
-for _, row in data.iterrows():
+for row in data:
     q1, q2, q4 = row[0], row[1], row[2]
     wb = np.array([row[3], row[4], row[5]])
 

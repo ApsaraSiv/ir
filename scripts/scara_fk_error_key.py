@@ -3,7 +3,7 @@
     from Task 1B. It takes ControllerArgs and TCP from webots
     directly by controlling the bot using the keyboard, into 
     sensor_values.txt so that the values can be accesed
-    pandas.  
+    using numpy.  
 
     Note 1: this is using the values recorded by controlling
     the SCARA robot using scara_keyboard.py.
@@ -30,16 +30,15 @@
     in webots.
 '''
 
-import pandas as pd
 import numpy as np
 from scara_forward import scara_forward
 
 filepath = "data_T1/sensor_values.txt"
 
-data = pd.read_csv(filepath, header = None)
+data = np.loadtxt(filepath, delimiter = ",", ndmin = 2)
 
 errors = []
-for _, row in data.iterrows():
+for row in data:
     q1, q2, q4 = row[0], row[1], row[2]
     wb = np.array([row[3], row[4], row[5]])
 
