@@ -67,7 +67,7 @@ class NN:
 
         return self.output
 
-    def backward(self, output_og, alpha = 0.01):
+    def backward(self, output_og, alpha):
         # Using MSE as the loss function since we are using tanh as the final activation
         # Formula : (output - output_og) ** 2 / n ; where n is the nummebr of total datapoints
 
