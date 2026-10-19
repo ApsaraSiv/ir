@@ -1,0 +1,7 @@
+trial,hidden_layers,activation,learning_rate,val_r2,time_s
+baseline,"(64,64)",relu,0.001,0.9913,0.8
+smaller,"(32,32)",relu,0.001,0.9814,0.7
+bigger,"(128,64)",relu,0.001,0.9910,1.2
+higher_lr,"(64,64)",relu,0.01,0.9923,0.5
+lower_lr,"(64,64)",relu,0.0001,0.9223,1.5
+tanh_activation,"(64,64)",tanh,0.001,0.9806,1.8
