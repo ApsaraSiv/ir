@@ -1,3 +1,24 @@
+''' TASK 4A: Making the evaluation script for the small, medium and large models.
+    
+    How it works: For each arm and trained model, it loads the arm's test dataset to check,
+    creates a network input to know which robot we are working on and the TCP,
+    predicts the normalized joint values and then denormalizes them to the actual
+    values before running FK on the predicted joints to get the TCP from them. 
+    
+    Then the predicted TCP and the actual target TCP are compared and records the 
+    mean and std of each error over the whole test set.
+
+    Position error calculated using the eculidian distance between fk pose of pred 
+    vs the true target.
+    Revolute joints use wrapped angular diff so error never exceeds pi. 
+    Prismatic joint use the squared diff eqn mentioned in the PDF.
+
+    The outputs are then stored in task4a.csv.
+
+    Use of AI: Used to get the basic outline of the evaluate script and
+    to help with the printing.
+    '''
+
 import numpy as np
 import csv
 import pickle
@@ -48,7 +69,7 @@ def evaluate_one(model, X, q_og, xyz_og, cfg):
     3 == Predicted joint values compared with the true joint vales, one
     row per joint.'''
 
-    q_pred = cfg["fk"].denormalise(model.predict(X))
+    q_pred = cfg["fk"].denormalise(np.clip(model.predict(X), -1, 1))
 
     xyz_pred = cfg["fk_batch"](q_pred)
     poseerr = np.linalg.norm(xyz_pred - xyz_og, axis = 1)
