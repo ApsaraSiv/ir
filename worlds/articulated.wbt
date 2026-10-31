@@ -37,6 +37,7 @@ Robot {
   supervisor TRUE
 }
 DEF ARM TeachingNed {
+  controller "task4b_ned"
   supervisor TRUE
   tcpSlot [
     DEF TCP Pose {
