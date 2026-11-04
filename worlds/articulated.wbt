@@ -33,7 +33,7 @@ DEF TARGET Pose {
 }
 Robot {
   name "position"
-  controller "<none>"
+  controller "tcp_pose"
   supervisor TRUE
 }
 DEF ARM TeachingNed {
