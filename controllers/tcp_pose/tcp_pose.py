@@ -35,7 +35,7 @@ print("TCP node found.")
 
 while robot.step(timestep) != -1:
     x, y, z = tcp.getPosition()
-    print(f"TCP in world frame: x={x:.3f}, y={y:.3f}, z={z:.3f}")
+    # print(f"TCP in world frame: x={x:.3f}, y={y:.3f}, z={z:.3f}")
 
     # 4x4 homogeneous transform of TCP relative to ARM
     pose = tcp.getPose(arm)
@@ -49,4 +49,4 @@ while robot.step(timestep) != -1:
     y = pose[7]
     z = pose[11]
 
-    print(f"TCP in ARM frame: x={x:.4f}, y={y:.4f}, z={z:.4f}")
+    # print(f"TCP in ARM frame: x={x:.4f}, y={y:.4f}, z={z:.4f}")
