@@ -110,10 +110,3 @@ All commands are run from the `ir/` folder. All paths in the code are relative t
 - **Random seeds:** dataset generation seed = 42, train/val split seed = 42, network init seed = 42
 
 ---
-
-## 8. AI-assisted and reused code
-
-- Generative AI ([EDIT: tool names]) was used for [EDIT: e.g. code generation/debugging, plotting scripts]. All AI-assisted code was reviewed, tested and understood by the group before being included.
-- Files with AI-assisted or reused code: [EDIT: list files, or "see comments at top of each file"]
-- Provided starter code from the course GitLab repository: [EDIT: list, e.g. `controllers/tcp_pose`, `controllers/ned_sphere_ik`, protos/meshes, world files]
-- See the separate *AI Reflective Statement* for details.
