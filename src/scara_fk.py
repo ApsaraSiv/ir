@@ -21,6 +21,7 @@ tested and understood by the group before use.
 """
 
 import numpy as np
+import sys
 
 # ---------------------------------------------------------------------------
 # Joint limits (from the spec table), order = [q1, q2, q4]
@@ -90,22 +91,32 @@ def denormalise(q_norm, q_min=Q_MIN, q_max=Q_MAX):
 
 
 # ---------------------------------------------------------------------------
-# Self-test: run  `python3 src/scara_fk.py`  to check the maths
+# Takes the joint values as arguments and prints TCP
+# Self-test: run  `python src/scara_fk.py` to check math if no args passed
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
-    # Arm straight out, shaft fully up: expect x = 0.06+0.31+0.2545 = 0.6245,
-    # y = 0.005 - 0.005 = 0, z = 0.22 - 0.004 - 0.034 = 0.182
-    print("FK at q = [0, 0, 0]       :", np.round(scara_fk([0, 0, 0]), 4),
-          " (expected [0.6245 0. 0.182])")
-    print("FK at q = [0, 0, -0.2]    :", np.round(scara_fk([0, 0, -0.2]), 4),
-          " (shaft down: z should drop by 0.2)")
-    print("FK at q = [0.5, 0.5, -0.1]:", np.round(scara_fk([0.5, 0.5, -0.1]), 4))
+    if len(sys.argv) == 4:
+        # Parse arguments passed from the terminal
+        user_q = [float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])]
+        print(f"Calculating FK for joints: {user_q}")
+        print("TCP Position:", np.round(scara_fk(user_q), 4))
+    else:
+        print("Usage: python3 scara_fk.py <q1> <q2> <q4>")
+        print("Example: python3 scara_fk.py 0.1 -0.2 -0.05")
+        
+        # Arm straight out, shaft fully up: expect x = 0.06+0.31+0.2545 = 0.6245,
+        # y = 0.005 - 0.005 = 0, z = 0.22 - 0.004 - 0.034 = 0.182
+        print("FK at q = [0, 0, 0]       :", np.round(scara_fk([0, 0, 0]), 4),
+            " (expected [0.6245 0. 0.182])")
+        print("FK at q = [0, 0, -0.2]    :", np.round(scara_fk([0, 0, -0.2]), 4),
+            " (shaft down: z should drop by 0.2)")
+        print("FK at q = [0.5, 0.5, -0.1]:", np.round(scara_fk([0.5, 0.5, -0.1]), 4))
 
-    # Check the fast batch version agrees with the single version
-    rng = np.random.default_rng(0)
-    Q = rng.uniform(Q_MIN, Q_MAX, size=(1000, 3))
-    single = np.array([scara_fk(q) for q in Q])
-    print("Max diff single vs batch  :", np.max(np.abs(single - scara_fk_batch(Q))))
+        # Check the fast batch version agrees with the single version
+        rng = np.random.default_rng(0)
+        Q = rng.uniform(Q_MIN, Q_MAX, size=(1000, 3))
+        single = np.array([scara_fk(q) for q in Q])
+        print("Max diff single vs batch  :", np.max(np.abs(single - scara_fk_batch(Q))))
 
-    # Check normalise/denormalise round-trip
-    print("Normalise round-trip error:", np.max(np.abs(denormalise(normalise(Q)) - Q)))
+        # Check normalise/denormalise round-trip
+        print("Normalise round-trip error:", np.max(np.abs(denormalise(normalise(Q)) - Q)))

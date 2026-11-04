@@ -22,6 +22,7 @@ Geometry (from "Robot specifications" page):
 """
 
 import numpy as np
+import sys
 
 # Joint limits (from the spec table), order = [q1, q2, q3]
 Q_MIN = np.array([-2.8, -0.8, -1.5])
@@ -85,18 +86,30 @@ def denormalise(q_norm, q_min=Q_MIN, q_max=Q_MAX):
     return q_min + (np.asarray(q_norm) + 1.0) / 2.0 * (q_max - q_min)
 
 
-# Self-test: run  `python3 src/ned_fk.py`  to check math
+# Takes the joint values as arguments and prints TCP
+# Self-test: run  `python src/ned_fk.py` to check math if no args passed
 if __name__ == "__main__":
-    print("FK at q = [0, 0, 0]       :", np.round(ned_fk([0, 0, 0]), 4),
-          " (expected [0. 0.25285 0.4135], arm pointing along +y)")
-    print("FK at q = [1.5708, 0, 0]  :", np.round(ned_fk([np.pi / 2, 0, 0]), 4),
-          " (quarter turn: should now point along +x instead of +y)")
+    if len(sys.argv) == 4:
+        try:
+            user_q = [float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])]
+            print(f"Calculating FK for joints {user_q}:")
+            print(np.round(ned_fk(user_q), 4))
+        except ValueError:
+            print("Error: Please provide valid numbers for the joint values.")
+            
+    else:
+        # Otherwise, run your original self-test suite
+        print("Running self-test suite...\n")
+        print("FK at q = [0, 0, 0]       :", np.round(ned_fk([0, 0, 0]), 4),
+            " (expected [0. 0.25285 0.4135], arm pointing along +y)")
+        print("FK at q = [1.5708, 0, 0]  :", np.round(ned_fk([np.pi / 2, 0, 0]), 4),
+            " (quarter turn: should now point along +x instead of +y)")
 
-    # Check the fast batch version agrees with the single version
-    rng = np.random.default_rng(0)
-    Q = rng.uniform(Q_MIN, Q_MAX, size=(1000, 3))
-    single = np.array([ned_fk(q) for q in Q])
-    print("Max diff single vs batch  :", np.max(np.abs(single - ned_fk_batch(Q))))
+        # Check the fast batch version agrees with the single version
+        rng = np.random.default_rng(0)
+        Q = rng.uniform(Q_MIN, Q_MAX, size=(1000, 3))
+        single = np.array([ned_fk(q) for q in Q])
+        print("Max diff single vs batch  :", np.max(np.abs(single - ned_fk_batch(Q))))
 
-    # Check normalise/denormalise round-trip
-    print("Normalise round-trip error:", np.max(np.abs(denormalise(normalise(Q)) - Q)))
+        # Check normalise/denormalise round-trip
+        print("Normalise round-trip error:", np.max(np.abs(denormalise(normalise(Q)) - Q)))
